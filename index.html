@@ -8424,7 +8424,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='1.1.7-proto';
+var VERSION='1.1.8-proto';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -12958,6 +12958,8 @@ function rendreHUD(dt){
   if(bandeauT<3.2){bandeauT+=dt;var bt=bandeauT,e=bt<0.25?bt/0.25:(bt>2.8?Math.max(0,(3.2-bt)/0.4):1);e=1-(1-e)*(1-e);
     var cb=bandeauStyle===1?C.or:(bandeauStyle===4?C.creme:(bandeauStyle===6?C.vert:C.danger));
     cx.globalAlpha=e;y=198+hy;x=(1-e)*-60;
+    /* 1.1.8 (Dom, 09.12.2026 : « le bandeau est mal placé, il masque la carte ») : en ville, le bandeau passe sous la carte de poche */
+    var BCb=hudCarte();if(BCb)y=Math.max(y,BCb.y+BCb.H+29);
     cx.fillStyle='rgba(13,9,20,0.88)';cx.fillRect(0,y-21,360,42);cx.fillStyle=cb;cx.fillRect(0,y-21,360,2.5);cx.fillRect(0,y+18.5,360,2.5);
     cx.font=police(22,0);a=cx.measureText(bandeauTxt).width;k=a>330?22*330/a:22;
     tt(bandeauTxt,180+x,y+1,k,cb,'center',0);cx.globalAlpha=1;}
