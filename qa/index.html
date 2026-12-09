@@ -2920,10 +2920,12 @@ LANGUES.fr={
 "boost2.x.credit":"X indisponible, réessaie plus tard.",
 "boost2.x.erreur":"Erreur, réessaie.",
 "boost2.ouverture":"Ouverture de X…",
-"post.tete":"🏰 DZÔ Survivors · {0}",
-"post.scoreT":"{0} points · tenu {1} sur 10:00",
+"post.tete":"🏰 DZÔ Survivors",
+"post.carte":"Carte {0}",
+"post.carteN":"Carte {0} · {1}",
+"post.temps":"Temps de la partie {0} sur 10:00",
 "post.scoreS":"{0} points",
-"post.scoreV":"{0} points · 🏆 10:00 tenues",
+"post.tempsV":"🏆 10:00 tenues",
 "post.defi.1":"Bats-moi si tu peux 😏",
 "post.defi.2":"Viens me déloger.",
 "post.defi.3":"Qui fait mieux ?",
@@ -4200,10 +4202,12 @@ LANGUES.de={
 "boost2.x.credit":"X nicht verfügbar, versuch es später.",
 "boost2.x.erreur":"Fehler, versuch es nochmal.",
 "boost2.ouverture":"X wird geöffnet…",
-"post.tete":"🏰 DZÔ Survivors · {0}",
-"post.scoreT":"{0} Punkte · {1} von 10:00 durchgehalten",
+"post.tete":"🏰 DZÔ Survivors",
+"post.carte":"Karte {0}",
+"post.carteN":"Karte {0} · {1}",
+"post.temps":"Spielzeit {0} von 10:00",
 "post.scoreS":"{0} Punkte",
-"post.scoreV":"{0} Punkte · 🏆 10:00 durchgehalten",
+"post.tempsV":"🏆 10:00 durchgehalten",
 "post.defi.1":"Schlag mich, wenn du kannst 😏",
 "post.defi.2":"Versuch, mich zu überholen.",
 "post.defi.3":"Wer schafft mehr?",
@@ -5480,10 +5484,12 @@ LANGUES.it={
 "boost2.x.credit":"X non disponibile, riprova più tardi.",
 "boost2.x.erreur":"Errore, riprova.",
 "boost2.ouverture":"Apertura di X…",
-"post.tete":"🏰 DZÔ Survivors · {0}",
-"post.scoreT":"{0} punti · resistito {1} su 10:00",
+"post.tete":"🏰 DZÔ Survivors",
+"post.carte":"Mappa {0}",
+"post.carteN":"Mappa {0} · {1}",
+"post.temps":"Tempo di gioco {0} su 10:00",
 "post.scoreS":"{0} punti",
-"post.scoreV":"{0} punti · 🏆 10:00 resistiti",
+"post.tempsV":"🏆 10:00 resistiti",
 "post.defi.1":"Battimi se ci riesci 😏",
 "post.defi.2":"Vieni a superarmi.",
 "post.defi.3":"Chi fa di meglio?",
@@ -6760,10 +6766,12 @@ LANGUES.es={
 "boost2.x.credit":"X no disponible, inténtalo más tarde.",
 "boost2.x.erreur":"Error, inténtalo de nuevo.",
 "boost2.ouverture":"Abriendo X…",
-"post.tete":"🏰 DZÔ Survivors · {0}",
-"post.scoreT":"{0} puntos · aguanté {1} de 10:00",
+"post.tete":"🏰 DZÔ Survivors",
+"post.carte":"Mapa {0}",
+"post.carteN":"Mapa {0} · {1}",
+"post.temps":"Tiempo de juego {0} de 10:00",
 "post.scoreS":"{0} puntos",
-"post.scoreV":"{0} puntos · 🏆 10:00 aguantados",
+"post.tempsV":"🏆 10:00 aguantados",
 "post.defi.1":"Supérame si puedes 😏",
 "post.defi.2":"Ven a quitarme el puesto.",
 "post.defi.3":"¿Quién da más?",
@@ -8040,10 +8048,12 @@ LANGUES.en={
 "boost2.x.credit":"X unavailable, try again later.",
 "boost2.x.erreur":"Error, try again.",
 "boost2.ouverture":"Opening X…",
-"post.tete":"🏰 DZÔ Survivors · {0}",
-"post.scoreT":"{0} points · survived {1} of 10:00",
+"post.tete":"🏰 DZÔ Survivors",
+"post.carte":"Map: {0}",
+"post.carteN":"Map {0} · {1}",
+"post.temps":"Run time {0} of 10:00",
 "post.scoreS":"{0} points",
-"post.scoreV":"{0} points · 🏆 survived 10:00",
+"post.tempsV":"🏆 survived 10:00",
 "post.defi.1":"Beat me if you can 😏",
 "post.defi.2":"Come and knock me off.",
 "post.defi.3":"Who can beat that?",
@@ -8414,7 +8424,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='1.1.5-qa1';
+var VERSION='1.1.6-qa1';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -12315,7 +12325,7 @@ function rendreMonde(dt){
 var TEINTES_SOMBRES=[];(function(){for(var i=0;i<TEINTES.length;i++)TEINTES_SOMBRES[i]=sombre(TEINTES[i],0.6);})();
 
 /* ---------- stockage et rendez-vous quotidien ---------- */
-var SAUV={aide:0,jour:'',essais:0,record:0,serie:0,dernier:'',boost:'',son:1,secousses:0,meilleur:0,parties:0,langue:'',ville:''};
+var SAUV={aide:0,jour:'',essais:0,record:0,serie:0,dernier:'',boost:'',son:1,secousses:0,meilleur:0,parties:0,langue:'',ville:'',postLangue:''};
 function premiereFois(){return!SAUV.parties&&!SAUV.meilleur&&!SAUV.essais&&!SAUV.dernier;}
 function charger(){try{var s=window.localStorage.getItem('dzoqa.v1');if(s){var o=JSON.parse(s);if(o)for(var k in SAUV)if(o[k]!==undefined&&typeof o[k]===typeof SAUV[k])SAUV[k]=o[k];}}catch(e){}}
 function sauver(){try{window.localStorage.setItem('dzoqa.v1',JSON.stringify(SAUV));}catch(e){}}
@@ -14160,18 +14170,29 @@ if(typeof document!=='undefined')document.addEventListener('visibilitychange',fu
    possible qu'avec un compte X relié, Telegram qu'une fois connecté : un canal indisponible reste touchable et mène à la
    connexion ou à la liaison du compte X (sous-libellé). La feuille de partage du téléphone n'est plus utilisée : on ne peut
    pas y réserver une application. Rien n'est affiché quand un partage est vérifié ; seul un post supprimé est signalé. */
-var PCH={ou:'',sc:null,i:-1};
-function fermerChoixPartage(){PCH.ou='';PCH.sc=null;PCH.i=-1;}
-function ouvrirChoixPartage(ou,sc,i){PCH.ou=ou;PCH.sc=sc>0?sc:null;PCH.i=i>=0?i:-1;if(connecte()&&boostsV2()&&!BX.charge&&!BX.enVol)chargerEtatBoost();}
+var PCH={ou:'',sc:null,i:-1,canal:''};
+function fermerChoixPartage(){PCH.ou='';PCH.sc=null;PCH.i=-1;PCH.canal='';}
+function ouvrirChoixPartage(ou,sc,i){PCH.canal='';PCH.ou=ou;PCH.sc=sc>0?sc:null;PCH.i=i>=0?i:-1;if(connecte()&&boostsV2()&&!BX.charge&&!BX.enVol)chargerEtatBoost();}
+/* 1.2 : deux temps. Le canal d'abord (connexion ou compte X exigés comme avant), puis la langue du message : cinq boutons à
+   la place des deux canaux, la dernière langue choisie en or (au départ : celle du jeu). Le post part au choix de la langue. */
 function partageVers(canal){
-  var sc=PCH.sc,e=PCH.ou==='pj'&&PCH.i>=0?listeParties()[PCH.i]:null,cx0=e&&e.s===sc?{n:e.n||0,w:!!e.w,v:e.v?nomVilleJeu(e.v):''}:null,p=sc?textePost('fin',sc,cx0):textePost('fin'),carteP=sc?carteDuScore(sc,false,false):carteDeLaPartie();
   if(canal==='x'&&connecte()&&!xLie()&&boostsV2()&&!BX.charge)return;      /* état du compte X en cours de lecture */
+  if(!connecte()){fermerChoixPartage();allerEcran('connexion');return;}
+  if(canal==='x'&&!xLie()){fermerChoixPartage();lierXNiv();return;}
+  PCH.canal=canal;
+}
+function publierPartage(l){
+  var canal=PCH.canal,sc=PCH.sc,e=PCH.ou==='pj'&&PCH.i>=0?listeParties()[PCH.i]:null,p,carteP=sc?carteDuScore(sc,false,false):carteDeLaPartie();
+  if(!canal)return;
+  if(langueDe(l)){SAUV.postLangue=langueDe(l);sauver();}
+  p=enLangue(languePost(),function(){var cx0=e&&e.s===sc?{n:e.n||0,w:!!e.w,v:e.v?nomVilleJeu(e.v):'',id:e.v||''}:null;return sc?textePost('fin',sc,cx0):textePost('fin');});
   fermerChoixPartage();
-  if(!connecte()){allerEcran('connexion');return;}
-  if(canal==='x'){if(!xLie()){lierXNiv();return;}ouvrirX(p.texte);signalerPartage('x',carteP);}
+  if(canal==='x'){ouvrirX(p.texte);signalerPartage('x',carteP);}
   else{ouvrirLien(lienTgPost(p));signalerPartage('tg',carteP);}
 }
 function boutonsPartage(x1,x2,y,w,h,px){
+  if(PCH.canal){var tot=x2+w-x1,g=5,bw=(tot-4*g)/5,lp=languePost();
+    ORDRE_LANGUES.forEach(function(l,k){bouton('pl_'+l,x1+k*(bw+g),y,bw,h,l.toUpperCase(),l===lp?2:1,function(){publierPartage(l);},null,px);});return;}
   var c=connecte(),attente=c&&boostsV2()&&!BX.charge,sx=!c?T('part.connecte'):(xLie()?null:(attente?'…':T('part.relie'))),st=c?null:T('part.connecte');
   bouton('partX',x1,y,w,h,T('part.x'),sx?1:2,function(){partageVers('x');},sx,px);
   bouton('partTg',x2,y,w,h,T('part.tg'),st?1:3,function(){partageVers('tg');},st,px);
@@ -15332,14 +15353,20 @@ function lienPartagePost(m,sc){
 var POST_DEFIS=6,POST_SIGS=3;
 function grasChiffres(t){return String(t).replace(/[0-9]/g,function(d){return String.fromCodePoint(0x1D7EC+(+d));});}
 function barrePost(n,w){var k=w?10:Math.max(0,Math.min(10,Math.floor(n/3600))),b='',i;for(i=0;i<10;i++)b+=i<k?'🟩':'⬜';return b;}
+function villeDefautId(){var d=SIM.villeDefaut?SIM.villeDefaut():null;return d&&d.fiche&&typeof d.fiche.id==='string'?d.fiche.id:'fribourg';}
+function idCarteJouee(){var P=S&&S.M&&S.M.ville;return P&&P.fiche&&typeof P.fiche.id==='string'?P.fiche.id:'';}
 function villeDefautNom(){var d=SIM.villeDefaut?SIM.villeDefaut():null,n=d&&d.fiche&&d.fiche.noms;return n&&typeof n==='object'&&(n[LANGUE]||n.fr)||'Fribourg';}
-function textePost(cible,scImpose,ctx){
+/* 1.2 : le message est écrit dans la langue choisie au moment de publier (SAUV.postLangue), pas forcément celle du jeu */
+function languePost(){return langueDe(SAUV.postLangue)||LANGUE;}
+function enLangue(l,f){var L0=LANGUE,D0=DICO;if(!LANGUES[l])return f();LANGUE=l;DICO=LANGUES[l];try{return f();}finally{LANGUE=L0;DICO=D0;}}
+function textePost(cible,scImpose,ctx){return enLangue(languePost(),function(){return textePost0(cible,scImpose,ctx);});}
+function textePost0(cible,scImpose,ctx){
   var m=postMemoire(),sc=scImpose>0?scImpose:(cible==='fin'&&S?scoreFin():scorePartage()),k,L=[],lien,v,n,w,g,corps;
-  if(!ctx)ctx=cible==='fin'&&S&&!(scImpose>0)?{n:S.n,w:!!S.victoire,v:nomCarteJouee()}:{};
-  v=ctx.v||villeDefautNom();n=ctx.n>0?Math.floor(ctx.n):0;w=!!ctx.w;
+  if(!ctx)ctx=cible==='fin'&&S&&!(scImpose>0)?{n:S.n,w:!!S.victoire,v:nomCarteJouee(),id:idCarteJouee()}:{};
+  v=ctx.v||villeDefautNom();var no=ordreVilleJeu(ctx.v?ctx.id:villeDefautId());n=ctx.n>0?Math.floor(ctx.n):0;w=!!ctx.w;
   if(sc>0){g=grasChiffres(fmtNb(sc));
-    L.push(T('post.tete',v));
-    L.push(w?T('post.scoreV',g):(n?T('post.scoreT',g,fmtTemps(n)):T('post.scoreS',g)));
+    L.push(T('post.tete'));L.push(no>0?T('post.carteN',no,v):T('post.carte',v));L.push(T('post.scoreS',g));
+    if(w)L.push(T('post.tempsV'));else if(n)L.push(T('post.temps',fmtTemps(n)));
     if(n||w)L.push(barrePost(n,w));
     do{k=1+Math.floor(Math.random()*(POST_DEFIS+(n&&!w?1:0)));}while(k===m.l&&POST_DEFIS>1);m.l=k;
     L.push(k>POST_DEFIS?T('post.defiT',v,fmtTemps(n)):T('post.defi.'+k,v));}
@@ -18260,6 +18287,6 @@ visiteOuverture();
 })();
 </script>
 <div id="qaPastille" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:2147483647;cursor:pointer;background:#b3261e;color:#fff;font:700 9px/1 system-ui,sans-serif;padding:2px 10px 3px;border-radius:8px 8px 0 0;opacity:.92;letter-spacing:.03em;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:manipulation"></div>
-<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 1.1.5-qa1 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
+<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 1.1.6-qa1 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
 </body>
 </html>
