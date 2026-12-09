@@ -8424,7 +8424,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='1.1.7-qa1';
+var VERSION='1.1.8-qa1';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -12958,6 +12958,8 @@ function rendreHUD(dt){
   if(bandeauT<3.2){bandeauT+=dt;var bt=bandeauT,e=bt<0.25?bt/0.25:(bt>2.8?Math.max(0,(3.2-bt)/0.4):1);e=1-(1-e)*(1-e);
     var cb=bandeauStyle===1?C.or:(bandeauStyle===4?C.creme:(bandeauStyle===6?C.vert:C.danger));
     cx.globalAlpha=e;y=198+hy;x=(1-e)*-60;
+    /* 1.1.8 (Dom, 09.12.2026 : « le bandeau est mal placé, il masque la carte ») : en ville, le bandeau passe sous la carte de poche */
+    var BCb=hudCarte();if(BCb)y=Math.max(y,BCb.y+BCb.H+29);
     cx.fillStyle='rgba(13,9,20,0.88)';cx.fillRect(0,y-21,360,42);cx.fillStyle=cb;cx.fillRect(0,y-21,360,2.5);cx.fillRect(0,y+18.5,360,2.5);
     cx.font=police(22,0);a=cx.measureText(bandeauTxt).width;k=a>330?22*330/a:22;
     tt(bandeauTxt,180+x,y+1,k,cb,'center',0);cx.globalAlpha=1;}
@@ -18287,6 +18289,6 @@ visiteOuverture();
 })();
 </script>
 <div id="qaPastille" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:2147483647;cursor:pointer;background:#b3261e;color:#fff;font:700 9px/1 system-ui,sans-serif;padding:2px 10px 3px;border-radius:8px 8px 0 0;opacity:.92;letter-spacing:.03em;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:manipulation"></div>
-<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 1.1.7-qa1 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
+<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 1.1.8-qa1 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
 </body>
 </html>
