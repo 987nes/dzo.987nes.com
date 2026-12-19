@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /qa/
+
+Sitemap: https://dzo.987nes.com/sitemap.xml

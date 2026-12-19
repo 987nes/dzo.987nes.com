@@ -1,0 +1,10 @@
+# DZÔ Survivors
+
+> DZÔ Survivors (also typed DZO Survivors) is the free browser game of 987NES, the Swiss memecoin on Solana. DZÔ, the blue monster mascot, survives hordes of recycled memecoins (frogs, dogs, clowns) in the old town of Fribourg, Switzerland. Survivor-like arcade game, ten-minute runs, daily leaderboard with Telegram sign-in. Phone and computer, nothing to install, nothing to buy. Languages: French, German, Italian, Spanish, English.
+
+- Play: https://dzo.987nes.com/
+- Rules (FR/DE/IT/ES/EN): https://987nes.com/survivors/regles/
+- Privacy: https://987nes.com/survivors/confidentialite/
+- 987NES, the project behind the game: https://987nes.com/ (facts for AI readers: https://987nes.com/llms.txt)
+- itch.io page: https://987nes.itch.io/dzo-survivors
+- Contact: info@987nes.com
